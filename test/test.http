@@ -5,3 +5,43 @@ Get http://localhost:4004/odata/v4/my-controller/$metadata
 ### Get output Data
 
 Get  http://localhost:4004/odata/v4/my-controller/OutputData
+
+GET http://localhost:4004/odata/v4/my-controller/OutputData
+
+### Create media metadata
+POST http://localhost:4004/odata/v4/my-controller/MediaFile
+Content-Type: application/json
+
+{
+    "mediaType": "application/pdf",
+    "filename": "test.pdf"
+}
+
+### Upload actual PDF
+PUT http://localhost:4004/odata/v4/my-controller/MediaFile(751ca0f5-860e-4581-90d3-dc5e665a7b45)/content
+Content-Type: application/pdf
+
+< ../srv/test1.pdf
+
+### Now lets see the testing by OData V2 Flavour
+
+### Get Metadata
+
+Get http://localhost:4004/v2/odata/v4/my-controller/$metadata
+
+
+### Create some media filename
+
+POST  http://localhost:4004/v2/odata/v4/my-controller/MediaFile
+slug:MyTestPDF.pdf
+Content-Type:application/pdf
+
+< ../srv/test1.pdf
+
+###some extra testing 
+
+
+
+GET http://localhost:4004/v2/odata/v4/my-controller/MediaFile(guid'751ca0f5-860e-4581-90d3-dc5e665a7b45')/$value
+
+

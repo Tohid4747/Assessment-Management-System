@@ -1,24 +1,45 @@
+// {
+//   "version": "0.2.0",
+//   "configurations": [
+//     {
+//       "name": "Run btp_emp_cntrl-1",
+//       "runtimeExecutable": "cds",
+//       "request": "launch",
+//       "killBehavior": "polite",
+//       "args": [
+//         "watch",
+//         "--open"
+//       ],
+//       "console": "internalConsole",
+//       "internalConsoleOptions": "openOnSessionStart",
+//       "type": "pwa-node",
+//       "cwd": "${workspaceFolder}",
+//       "preLaunchTask": "dev-project-cap",
+//       "envFile": "${workspaceFolder}/env/.env1",
+//       "env": {
+//         "run.config": "{\"handlerId\":\"lcap_run_config_handler_id\",\"runnableId\":\"{\\\"projectPath\\\":\\\"/home/user/projects/btp_emp_cntrl\\\",\\\"profileName\\\":\\\"\\\"}\"}"
+//       }
+//     }
+//   ]
+// }
+
 {
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run btp_emp_cntrl-1",
-      "runtimeExecutable": "cds",
+      "name": "Debug btp_emp_cntrl",
+      "type": "node",
       "request": "launch",
-      "killBehavior": "polite",
+      "program": "${workspaceFolder}/node_modules/@sap/cds/bin/serve.js",
       "args": [
-        "watch",
-        "--open"
+        "all",
+        "--with-mocks"
       ],
-      "console": "internalConsole",
-      "internalConsoleOptions": "openOnSessionStart",
-      "type": "pwa-node",
       "cwd": "${workspaceFolder}",
-      "preLaunchTask": "dev-project-cap",
-      "envFile": "${workspaceFolder}/env/.env1",
-      "env": {
-        "run.config": "{\"handlerId\":\"lcap_run_config_handler_id\",\"runnableId\":\"{\\\"projectPath\\\":\\\"/home/user/projects/btp_emp_cntrl\\\",\\\"profileName\\\":\\\"\\\"}\"}"
-      }
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
     }
   ]
 }

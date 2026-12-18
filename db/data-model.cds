@@ -38,3 +38,46 @@ entity OUTPUT_DATA {
 
 
 }
+
+
+//Media ENTITIES
+
+
+entity MediaFile : cuid {
+    content : LargeBinary
+        @Core.MediaType: mediaType
+        @Core.ContentDisposition.Filename: filename;
+
+    mediaType : String @Core.IsMediaType;
+    filename  : String;
+}//THESE ARE SOME BARE MINIMUM THINGS AN MEDIA ENTITY SHOULD HAVE
+
+
+//Attachments
+
+//upload /Download
+   // SEWG-GATEWAY
+    //Flag entity as Media Entity
+    //Define - media type - Excel/zip/pdf
+
+
+ //CREATE_STREAM
+    //GOS
+    //DMS
+//GET_STREAM- DOWNLOAD
+   //HEADER 
+      // FileName
+        //Content-disposition
+
+ //Body
+    //RAWSTRING
+
+
+//HANA
+  // Data Compression
+     //100-->50MB
+  //Media
+    //Binary data cannot be compressed
+      //2gb-->2gb(the cost for storing on the hana db is constly)
+
+//Third party file storage -Azure/google drive(the cost for storing is less as compared to hanadb)
